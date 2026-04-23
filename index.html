@@ -1,0 +1,582 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --g1:#0a0f1e;--g2:#0d1f3c;--accent:#00e5a0;--accent2:#00b8ff;
+    --card:#111827;--card2:#0f1a2e;--text:#e8f0fe;--muted:#8b9fbe;
+    --border:rgba(0,229,160,0.15);--font-head:'Syne',sans-serif;--font-body:'DM Sans',sans-serif;
+  }
+  body{background:var(--g1);color:var(--text);font-family:var(--font-body);font-size:15px;line-height:1.6;overflow-x:hidden}
+  /* NAV */
+  nav{position:sticky;top:0;z-index:100;background:rgba(10,15,30,0.92);backdrop-filter:blur(12px);border-bottom:0.5px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:var(--font-head);font-size:22px;font-weight:800;color:var(--accent);letter-spacing:-0.5px}
+  .logo span{color:var(--accent2)}
+  .nav-links{display:flex;gap:28px;list-style:none}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:0.3px;transition:color 0.2s}
+  .nav-links a:hover{color:var(--accent)}
+  .nav-cta{display:flex;gap:10px;align-items:center}
+  .btn-ghost{background:transparent;border:0.5px solid var(--border);color:var(--accent);padding:8px 18px;border-radius:8px;font-family:var(--font-body);font-size:13px;cursor:pointer;transition:all 0.2s}
+  .btn-ghost:hover{background:rgba(0,229,160,0.08)}
+  .btn-primary{background:var(--accent);border:none;color:#0a0f1e;padding:8px 20px;border-radius:8px;font-family:var(--font-body);font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s}
+  .btn-primary:hover{background:#00ffb3;transform:scale(1.02)}
+  /* HERO */
+  .hero{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3rem 2rem 4rem;position:relative;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(0,180,255,0.08) 0%,transparent 70%);pointer-events:none}
+  .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,229,160,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,160,0.04) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+  .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(0,229,160,0.1);border:0.5px solid rgba(0,229,160,0.3);color:var(--accent);font-size:12px;font-weight:500;padding:5px 14px;border-radius:100px;margin-bottom:1.5rem;letter-spacing:0.4px}
+  .badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+  h1{font-family:var(--font-head);font-size:clamp(36px,6vw,72px);font-weight:800;line-height:1.05;letter-spacing:-2px;margin-bottom:1.2rem;max-width:820px}
+  h1 .hi{color:var(--accent)}
+  h1 .hi2{color:var(--accent2)}
+  .hero p{color:var(--muted);font-size:17px;max-width:520px;margin:0 auto 2.5rem;line-height:1.7}
+  .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn-lg{padding:14px 32px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:var(--font-body)}
+  .btn-lg.primary{background:var(--accent);border:none;color:#0a0f1e}
+  .btn-lg.primary:hover{background:#00ffb3;transform:translateY(-2px)}
+  .btn-lg.outline{background:transparent;border:0.5px solid rgba(0,229,160,0.3);color:var(--text)}
+  .btn-lg.outline:hover{border-color:var(--accent);background:rgba(0,229,160,0.05);transform:translateY(-2px)}
+  /* STATS */
+  .stats{display:flex;gap:2rem;justify-content:center;margin-top:3.5rem;flex-wrap:wrap}
+  .stat{text-align:center}
+  .stat-num{font-family:var(--font-head);font-size:28px;font-weight:800;color:var(--accent)}
+  .stat-lbl{font-size:12px;color:var(--muted);letter-spacing:0.4px}
+  /* SECTION */
+  section{padding:5rem 2rem}
+  .section-label{font-size:12px;font-weight:500;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:0.7rem}
+  h2{font-family:var(--font-head);font-size:clamp(26px,4vw,42px);font-weight:800;letter-spacing:-1px;line-height:1.1;margin-bottom:0.8rem}
+  .sub{color:var(--muted);font-size:16px;max-width:520px;margin-bottom:3rem}
+  /* BOOKING BAR */
+  .booking-bar{background:var(--card);border:0.5px solid var(--border);border-radius:16px;padding:1.5rem 2rem;display:flex;gap:1rem;align-items:flex-end;flex-wrap:wrap;max-width:900px;margin:0 auto}
+  .bfield{flex:1;min-width:140px}
+  .bfield label{font-size:11px;color:var(--muted);font-weight:500;letter-spacing:0.4px;display:block;margin-bottom:6px;text-transform:uppercase}
+  .bfield select,.bfield input{width:100%;background:var(--g2);border:0.5px solid rgba(255,255,255,0.08);color:var(--text);padding:10px 14px;border-radius:8px;font-family:var(--font-body);font-size:14px}
+  .bfield select:focus,.bfield input:focus{outline:none;border-color:var(--accent)}
+  /* VEHICLE GRID */
+  .vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;max-width:1100px;margin:0 auto}
+  .vcard{background:var(--card);border:0.5px solid var(--border);border-radius:16px;overflow:hidden;transition:all 0.3s;cursor:pointer}
+  .vcard:hover{border-color:var(--accent);transform:translateY(-4px)}
+  .vcard-img{height:160px;display:flex;align-items:center;justify-content:center;font-size:72px;background:var(--card2);position:relative}
+  .vbadge{position:absolute;top:10px;right:10px;font-size:10px;font-weight:600;padding:3px 10px;border-radius:100px;letter-spacing:0.4px}
+  .vbadge.pop{background:rgba(0,229,160,0.15);color:var(--accent);border:0.5px solid rgba(0,229,160,0.3)}
+  .vbadge.new{background:rgba(0,184,255,0.15);color:var(--accent2);border:0.5px solid rgba(0,184,255,0.3)}
+  .vbadge.lux{background:rgba(255,200,80,0.15);color:#ffc850;border:0.5px solid rgba(255,200,80,0.3)}
+  .vcard-body{padding:1.1rem 1.2rem}
+  .vcard-body h3{font-family:var(--font-head);font-size:17px;font-weight:700;margin-bottom:4px}
+  .vcard-body .vtype{font-size:11px;color:var(--muted);margin-bottom:12px;font-weight:500;letter-spacing:0.4px}
+  .vspecs{display:flex;gap:14px;margin-bottom:12px;flex-wrap:wrap}
+  .vspec{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:4px}
+  .vspec b{color:var(--text);font-weight:500}
+  .vprice-row{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+  .vprice{font-family:var(--font-head);font-size:20px;font-weight:800;color:var(--accent)}
+  .vprice span{font-size:11px;color:var(--muted);font-weight:400}
+  .vbtn{background:rgba(0,229,160,0.1);border:0.5px solid rgba(0,229,160,0.3);color:var(--accent);padding:7px 16px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:var(--font-body)}
+  .vbtn:hover{background:var(--accent);color:#0a0f1e}
+  /* CATEGORIES */
+  .catgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;max-width:1000px;margin:0 auto}
+  .catcard{background:var(--card);border:0.5px solid var(--border);border-radius:14px;padding:1.5rem 1rem;text-align:center;cursor:pointer;transition:all 0.25s}
+  .catcard:hover{border-color:var(--accent);background:rgba(0,229,160,0.05);transform:scale(1.03)}
+  .catcard .cico{font-size:36px;margin-bottom:10px;display:block}
+  .catcard h4{font-family:var(--font-head);font-size:14px;font-weight:700;margin-bottom:4px}
+  .catcard p{font-size:11px;color:var(--muted)}
+  /* HOW IT WORKS */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;max-width:1000px;margin:0 auto}
+  .step{position:relative;padding:1.8rem 1.5rem;background:var(--card);border:0.5px solid var(--border);border-radius:14px}
+  .step-num{font-family:var(--font-head);font-size:48px;font-weight:800;color:rgba(0,229,160,0.1);line-height:1;margin-bottom:0.8rem}
+  .step h4{font-family:var(--font-head);font-size:16px;font-weight:700;margin-bottom:6px}
+  .step p{font-size:13px;color:var(--muted);line-height:1.6}
+  /* PLANS */
+  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;max-width:880px;margin:0 auto}
+  .plan{background:var(--card);border:0.5px solid var(--border);border-radius:16px;padding:2rem 1.5rem;position:relative}
+  .plan.featured{border-color:var(--accent);background:linear-gradient(135deg,rgba(0,229,160,0.05),var(--card))}
+  .plan-name{font-family:var(--font-head);font-size:18px;font-weight:800;margin-bottom:6px}
+  .plan-price{font-family:var(--font-head);font-size:36px;font-weight:800;color:var(--accent);line-height:1;margin:14px 0 6px}
+  .plan-price sup{font-size:16px;font-weight:500}
+  .plan-price sub{font-size:13px;color:var(--muted);font-weight:400}
+  .plan-desc{font-size:13px;color:var(--muted);margin-bottom:1.5rem}
+  .plan-feats{list-style:none;margin-bottom:1.8rem}
+  .plan-feats li{font-size:13px;color:var(--muted);padding:5px 0;display:flex;align-items:center;gap:8px}
+  .plan-feats li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0}
+  .plan-feats li.on{color:var(--text)}
+  .plan-tag{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--accent);color:#0a0f1e;font-size:10px;font-weight:700;padding:3px 16px;border-radius:100px;letter-spacing:0.5px;white-space:nowrap}
+  /* FEATURES */
+  .featgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;max-width:1000px;margin:0 auto}
+  .feat{padding:1.6rem;background:var(--card);border:0.5px solid var(--border);border-radius:14px}
+  .feat .fico{font-size:28px;margin-bottom:12px;display:block}
+  .feat h4{font-family:var(--font-head);font-size:15px;font-weight:700;margin-bottom:6px}
+  .feat p{font-size:13px;color:var(--muted);line-height:1.6}
+  /* TESTIMONIALS */
+  .testgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.25rem;max-width:1000px;margin:0 auto}
+  .tcard{background:var(--card);border:0.5px solid var(--border);border-radius:14px;padding:1.6rem}
+  .tcard .stars{color:#ffc850;font-size:13px;margin-bottom:10px}
+  .tcard q{font-size:14px;color:var(--text);line-height:1.7;font-style:normal}
+  .tcard .tauthor{margin-top:12px;display:flex;align-items:center;gap:10px}
+  .tcard .tav{width:36px;height:36px;border-radius:50%;background:rgba(0,229,160,0.12);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:var(--accent);font-family:var(--font-head)}
+  .tcard .tname{font-size:13px;font-weight:600}
+  .tcard .tloc{font-size:11px;color:var(--muted)}
+  /* APP SECTION */
+  .app-section{background:linear-gradient(135deg,var(--card2),var(--card));border:0.5px solid var(--border);border-radius:20px;padding:3.5rem 3rem;max-width:1000px;margin:0 auto;display:flex;gap:3rem;align-items:center;flex-wrap:wrap}
+  .app-text{flex:1;min-width:240px}
+  .app-text h2{font-size:clamp(22px,3vw,36px);margin-bottom:0.8rem}
+  .app-text p{color:var(--muted);font-size:15px;max-width:380px;margin-bottom:1.8rem}
+  .app-btns{display:flex;gap:10px;flex-wrap:wrap}
+  .appbtn{display:flex;align-items:center;gap:10px;background:var(--g2);border:0.5px solid rgba(255,255,255,0.1);color:var(--text);padding:10px 20px;border-radius:10px;cursor:pointer;text-decoration:none;transition:all 0.2s}
+  .appbtn:hover{border-color:var(--accent)}
+  .appbtn .abico{font-size:22px}
+  .appbtn .ablbl{font-size:10px;color:var(--muted);line-height:1;font-weight:400}
+  .appbtn .abname{font-size:14px;font-weight:600;line-height:1.2}
+  .app-mockup{flex:0 0 200px;background:var(--g1);border:0.5px solid var(--border);border-radius:24px;height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden}
+  .app-mockup::before{content:'';position:absolute;top:0;width:100px;height:6px;background:var(--g2);border-radius:0 0 8px 8px}
+  .app-screen{padding:1rem;width:100%;text-align:center}
+  .app-screen .asi{font-size:48px}
+  .app-screen p{font-size:10px;color:var(--muted);margin-top:4px}
+  .app-minibtn{background:var(--accent);color:#0a0f1e;border:none;padding:8px 22px;border-radius:100px;font-size:11px;font-weight:700;cursor:pointer;margin-top:8px}
+  /* FOOTER */
+  footer{background:var(--card2);border-top:0.5px solid var(--border);padding:4rem 2rem 2rem}
+  .footer-grid{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:3rem;max-width:1000px;margin:0 auto;flex-wrap:wrap}
+  .footer-brand .logo{font-size:20px;margin-bottom:0.7rem;display:block}
+  .footer-brand p{font-size:13px;color:var(--muted);max-width:240px;line-height:1.6;margin-bottom:1.2rem}
+  .social-links{display:flex;gap:8px}
+  .slink{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,0.05);border:0.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;transition:all 0.2s;text-decoration:none}
+  .slink:hover{border-color:var(--accent);background:rgba(0,229,160,0.1)}
+  .fcol h5{font-family:var(--font-head);font-size:13px;font-weight:700;margin-bottom:14px;color:var(--text)}
+  .fcol ul{list-style:none}
+  .fcol ul li{margin-bottom:8px}
+  .fcol ul li a{font-size:13px;color:var(--muted);text-decoration:none;transition:color 0.2s}
+  .fcol ul li a:hover{color:var(--accent)}
+  .footer-bottom{border-top:0.5px solid var(--border);margin-top:3rem;padding-top:1.5rem;text-align:center;font-size:12px;color:var(--muted);max-width:1000px;margin-left:auto;margin-right:auto}
+  /* TABS */
+  .tabs{display:flex;gap:8px;margin-bottom:2rem;flex-wrap:wrap;justify-content:center}
+  .tab{background:transparent;border:0.5px solid var(--border);color:var(--muted);padding:8px 20px;border-radius:100px;font-size:13px;cursor:pointer;transition:all 0.2s;font-family:var(--font-body)}
+  .tab.active,.tab:hover{background:rgba(0,229,160,0.1);border-color:var(--accent);color:var(--accent)}
+  /* SECTION CENTERING */
+  .sec-head{text-align:center}
+  .sec-head .sub{margin-left:auto;margin-right:auto}
+  /* OFFER BANNER */
+  .offer-banner{background:linear-gradient(90deg,rgba(0,229,160,0.12),rgba(0,184,255,0.12));border:0.5px solid rgba(0,229,160,0.25);border-radius:12px;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:900px;margin:0 auto 3rem;flex-wrap:wrap}
+  .offer-banner p{font-size:14px;font-weight:500}
+  .offer-banner p span{color:var(--accent);font-weight:700}
+  /* CITIES */
+  .cityrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;max-width:900px;margin:0 auto}
+  .citypill{background:var(--card);border:0.5px solid var(--border);border-radius:100px;padding:8px 20px;font-size:13px;color:var(--muted);cursor:pointer;transition:all 0.2s}
+  .citypill:hover,.citypill.active{border-color:var(--accent);color:var(--accent);background:rgba(0,229,160,0.08)}
+  /* SAFETY */
+  .safegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;max-width:900px;margin:0 auto}
+  .safecard{text-align:center;padding:1.5rem 1rem;background:var(--card);border:0.5px solid var(--border);border-radius:14px}
+  .safecard .sico{font-size:32px;margin-bottom:10px;display:block}
+  .safecard h4{font-family:var(--font-head);font-size:14px;font-weight:700;margin-bottom:5px}
+  .safecard p{font-size:12px;color:var(--muted)}
+  .center{text-align:center}
+  .mt2{margin-top:2rem}
+</style>
+
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden">VoltRide — India's premier EV rental platform with vehicles, categories, pricing, and booking</h2>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Volt<span>Ride</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Vehicles</a></li>
+    <li><a href="#">Categories</a></li>
+    <li><a href="#">Plans</a></li>
+    <li><a href="#">Cities</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <div class="nav-cta">
+    <button class="btn-ghost">Log in</button>
+    <button class="btn-primary" onclick="sendPrompt('Help me book an EV on VoltRide')">Book Now</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="badge">India's #1 EV Rental Platform</div>
+  <h1>Drive <span class="hi">Electric.</span><br>Pay <span class="hi2">Smart.</span><br>Go Anywhere.</h1>
+  <p>Book any electric vehicle by the hour — cars, bikes, scooters & more. Zero emissions, zero hassle. Available in 20+ cities across India.</p>
+  <div class="hero-btns">
+    <button class="btn-lg primary" onclick="sendPrompt('I want to rent an EV on VoltRide, show me available options near me')">Find a Vehicle ↗</button>
+    <button class="btn-lg outline" onclick="sendPrompt('Tell me more about how VoltRide works')">How It Works</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="stat-num">50K+</div><div class="stat-lbl">Happy Riders</div></div>
+    <div class="stat"><div class="stat-num">1200+</div><div class="stat-lbl">EV Fleet</div></div>
+    <div class="stat"><div class="stat-num">20+</div><div class="stat-lbl">Cities</div></div>
+    <div class="stat"><div class="stat-num">4.8★</div><div class="stat-lbl">App Rating</div></div>
+  </div>
+</div>
+
+<!-- QUICK BOOKING -->
+<section style="padding:0 2rem 4rem">
+  <div class="booking-bar">
+    <div class="bfield">
+      <label>📍 City</label>
+      <select><option>Bengaluru</option><option>Mumbai</option><option>Delhi NCR</option><option>Pune</option><option>Hyderabad</option><option>Chennai</option><option>Ahmedabad</option><option>Jaipur</option></select>
+    </div>
+    <div class="bfield">
+      <label>🚗 Vehicle Type</label>
+      <select><option>All Vehicles</option><option>EV Car</option><option>EV Scooter</option><option>EV Bike</option><option>EV Auto</option><option>EV Luxury</option><option>EV Cargo</option></select>
+    </div>
+    <div class="bfield">
+      <label>📅 Pick-up Date</label>
+      <input type="date"/>
+    </div>
+    <div class="bfield">
+      <label>⏱ Duration</label>
+      <select><option>1 Hour</option><option>3 Hours</option><option>6 Hours</option><option>12 Hours</option><option>1 Day</option><option>Weekly</option></select>
+    </div>
+    <button class="btn-primary" style="padding:11px 28px;font-size:14px;font-weight:700;border-radius:9px;white-space:nowrap" onclick="sendPrompt('Search VoltRide vehicles for my booking')">Search →</button>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section>
+  <div class="sec-head">
+    <div class="section-label">Browse by Category</div>
+    <h2>Every EV, Every Need</h2>
+    <p class="sub">From daily commutes to weekend getaways — we have the perfect electric vehicle for every occasion.</p>
+  </div>
+  <div class="catgrid">
+    <div class="catcard" onclick="sendPrompt('Show me EV cars on VoltRide')"><span class="cico">🚗</span><h4>EV Cars</h4><p>4-seater sedans & hatchbacks</p></div>
+    <div class="catcard" onclick="sendPrompt('Show me EV scooters on VoltRide')"><span class="cico">🛵</span><h4>EV Scooters</h4><p>Beat city traffic with ease</p></div>
+    <div class="catcard" onclick="sendPrompt('Show me EV bikes on VoltRide')"><span class="cico">🏍</span><h4>EV Bikes</h4><p>Sporty & long-range bikes</p></div>
+    <div class="catcard" onclick="sendPrompt('Show me EV autos on VoltRide')"><span class="cico">🛺</span><h4>EV Auto</h4><p>Eco-friendly 3-wheelers</p></div>
+    <div class="catcard" onclick="sendPrompt('Show me luxury EV cars on VoltRide')"><span class="cico">🚘</span><h4>Luxury EV</h4><p>Premium Tesla, BMW, Porsche</p></div>
+    <div class="catcard" onclick="sendPrompt('Show me EV SUVs on VoltRide')"><span class="cico">🚙</span><h4>EV SUVs</h4><p>Space for family & adventure</p></div>
+    <div class="catcard" onclick="sendPrompt('Show me EV vans on VoltRide')"><span class="cico">🚐</span><h4>EV Vans</h4><p>Group travel & outings</p></div>
+    <div class="catcard" onclick="sendPrompt('Show me EV cargo vehicles on VoltRide')"><span class="cico">🚛</span><h4>EV Cargo</h4><p>Business & delivery needs</p></div>
+    <div class="catcard" onclick="sendPrompt('Show me EV cycles on VoltRide')"><span class="cico">🚲</span><h4>EV Cycles</h4><p>Eco micro-mobility option</p></div>
+    <div class="catcard" onclick="sendPrompt('Show me EV cabs on VoltRide for airport pickup')"><span class="cico">✈️</span><h4>Airport Cab</h4><p>Scheduled airport rides</p></div>
+    <div class="catcard" onclick="sendPrompt('Show me EV cars with driver on VoltRide')"><span class="cico">👨‍✈️</span><h4>With Driver</h4><p>Sit back & let us drive</p></div>
+    <div class="catcard" onclick="sendPrompt('Show me corporate EV fleet plans on VoltRide')"><span class="cico">🏢</span><h4>Corporate</h4><p>Business fleet solutions</p></div>
+  </div>
+</section>
+
+<!-- FLEET SHOP -->
+<section style="background:rgba(0,229,160,0.02);border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border)">
+  <div class="sec-head">
+    <div class="section-label">Our Fleet</div>
+    <h2>Shop by Vehicle</h2>
+    <p class="sub">Transparent hourly pricing. No hidden charges. Pick your ride and go.</p>
+  </div>
+  <div class="offer-banner">
+    <p>🎉 Launch Offer: Use code <span>VOLT20</span> for 20% off your first ride!</p>
+    <button class="btn-ghost" style="font-size:13px;white-space:nowrap" onclick="sendPrompt('Apply promo code VOLT20 on VoltRide')">Apply Code</button>
+  </div>
+  <div class="tabs">
+    <button class="tab active">All</button>
+    <button class="tab">Cars</button>
+    <button class="tab">Scooters</button>
+    <button class="tab">Bikes</button>
+    <button class="tab">Luxury</button>
+    <button class="tab">SUVs</button>
+  </div>
+  <div class="vgrid">
+    <div class="vcard">
+      <div class="vcard-img">🛵<div class="vbadge pop">Popular</div></div>
+      <div class="vcard-body">
+        <div class="vtype">EV SCOOTER</div>
+        <h3>Ola S1 Pro</h3>
+        <div class="vspecs"><span class="vspec">⚡ <b>181 km</b> range</span><span class="vspec">🔋 <b>Fast</b> charge</span><span class="vspec">👤 <b>1</b> rider</span></div>
+        <div class="vprice-row"><div class="vprice">₹49<span>/hr</span></div><button class="vbtn" onclick="sendPrompt('Book Ola S1 Pro on VoltRide')">Book</button></div>
+      </div>
+    </div>
+    <div class="vcard">
+      <div class="vcard-img">🚗<div class="vbadge new">New</div></div>
+      <div class="vcard-body">
+        <div class="vtype">EV HATCHBACK</div>
+        <h3>Tata Tiago EV</h3>
+        <div class="vspecs"><span class="vspec">⚡ <b>315 km</b> range</span><span class="vspec">🪑 <b>5</b> seats</span><span class="vspec">❄️ <b>AC</b></span></div>
+        <div class="vprice-row"><div class="vprice">₹149<span>/hr</span></div><button class="vbtn" onclick="sendPrompt('Book Tata Tiago EV on VoltRide')">Book</button></div>
+      </div>
+    </div>
+    <div class="vcard">
+      <div class="vcard-img">🏍<div class="vbadge pop">Popular</div></div>
+      <div class="vcard-body">
+        <div class="vtype">EV BIKE</div>
+        <h3>Revolt RV400</h3>
+        <div class="vspecs"><span class="vspec">⚡ <b>150 km</b> range</span><span class="vspec">🔋 <b>3hrs</b> charge</span><span class="vspec">💨 <b>85 km/h</b></span></div>
+        <div class="vprice-row"><div class="vprice">₹79<span>/hr</span></div><button class="vbtn" onclick="sendPrompt('Book Revolt RV400 on VoltRide')">Book</button></div>
+      </div>
+    </div>
+    <div class="vcard">
+      <div class="vcard-img">🚗</div>
+      <div class="vcard-body">
+        <div class="vtype">EV SEDAN</div>
+        <h3>Tata Nexon EV</h3>
+        <div class="vspecs"><span class="vspec">⚡ <b>465 km</b> range</span><span class="vspec">🪑 <b>5</b> seats</span><span class="vspec">📡 <b>Connected</b></span></div>
+        <div class="vprice-row"><div class="vprice">₹199<span>/hr</span></div><button class="vbtn" onclick="sendPrompt('Book Tata Nexon EV on VoltRide')">Book</button></div>
+      </div>
+    </div>
+    <div class="vcard">
+      <div class="vcard-img">🚘<div class="vbadge lux">Luxury</div></div>
+      <div class="vcard-body">
+        <div class="vtype">PREMIUM EV</div>
+        <h3>MG ZS EV</h3>
+        <div class="vspecs"><span class="vspec">⚡ <b>461 km</b> range</span><span class="vspec">🪑 <b>5</b> seats</span><span class="vspec">🌟 <b>Premium</b></span></div>
+        <div class="vprice-row"><div class="vprice">₹299<span>/hr</span></div><button class="vbtn" onclick="sendPrompt('Book MG ZS EV on VoltRide')">Book</button></div>
+      </div>
+    </div>
+    <div class="vcard">
+      <div class="vcard-img">🛺<div class="vbadge new">New</div></div>
+      <div class="vcard-body">
+        <div class="vtype">EV AUTO</div>
+        <h3>Mahindra Treo</h3>
+        <div class="vspecs"><span class="vspec">⚡ <b>130 km</b> range</span><span class="vspec">🪑 <b>3</b> seats</span><span class="vspec">🛺 <b>Auto</b></span></div>
+        <div class="vprice-row"><div class="vprice">₹69<span>/hr</span></div><button class="vbtn" onclick="sendPrompt('Book Mahindra Treo auto on VoltRide')">Book</button></div>
+      </div>
+    </div>
+    <div class="vcard">
+      <div class="vcard-img">🚙</div>
+      <div class="vcard-body">
+        <div class="vtype">EV SUV</div>
+        <h3>Hyundai Ioniq 5</h3>
+        <div class="vspecs"><span class="vspec">⚡ <b>631 km</b> range</span><span class="vspec">🪑 <b>5</b> seats</span><span class="vspec">⚡ <b>Ultra fast</b></span></div>
+        <div class="vprice-row"><div class="vprice">₹449<span>/hr</span></div><button class="vbtn" onclick="sendPrompt('Book Hyundai Ioniq 5 on VoltRide')">Book</button></div>
+      </div>
+    </div>
+    <div class="vcard">
+      <div class="vcard-img">🚘<div class="vbadge lux">Luxury</div></div>
+      <div class="vcard-body">
+        <div class="vtype">ULTRA LUXURY</div>
+        <h3>Tesla Model 3</h3>
+        <div class="vspecs"><span class="vspec">⚡ <b>576 km</b> range</span><span class="vspec">🤖 <b>Autopilot</b></span><span class="vspec">🪑 <b>5</b> seats</span></div>
+        <div class="vprice-row"><div class="vprice">₹799<span>/hr</span></div><button class="vbtn" onclick="sendPrompt('Book Tesla Model 3 on VoltRide')">Book</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="center mt2">
+    <button class="btn-lg outline" onclick="sendPrompt('Show me all available vehicles on VoltRide')">View All 80+ Vehicles →</button>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section>
+  <div class="sec-head">
+    <div class="section-label">Simple & Fast</div>
+    <h2>How VoltRide Works</h2>
+    <p class="sub">From search to ride in under 2 minutes. No paperwork, no waiting.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="step-num">01</div><h4>Choose Your Ride</h4><p>Browse 80+ EVs by category, range, or price. Filter by city, date, and duration.</p></div>
+    <div class="step"><div class="step-num">02</div><h4>Verify & Pay</h4><p>Quick KYC with Aadhaar/DL. Pay via UPI, card, or VoltWallet — fully secure.</p></div>
+    <div class="step"><div class="step-num">03</div><h4>Unlock & Go</h4><p>Unlock the vehicle from our app. GPS tracking auto-starts your ride instantly.</p></div>
+    <div class="step"><div class="step-num">04</div><h4>Return & Rate</h4><p>Park at any VoltPoint hub. Lock via app, generate receipt, and rate your experience.</p></div>
+  </div>
+</section>
+
+<!-- CITIES -->
+<section style="background:rgba(0,184,255,0.02);border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border)">
+  <div class="sec-head">
+    <div class="section-label">Available Cities</div>
+    <h2>20+ Cities & Growing</h2>
+    <p class="sub">VoltRide is expanding fast. Find your city and start riding electric today.</p>
+  </div>
+  <div class="cityrow">
+    <div class="citypill active">🌆 Bengaluru</div>
+    <div class="citypill">🌊 Mumbai</div>
+    <div class="citypill">🏛️ Delhi NCR</div>
+    <div class="citypill">🌸 Pune</div>
+    <div class="citypill">💎 Hyderabad</div>
+    <div class="citypill">🏖️ Chennai</div>
+    <div class="citypill">🎨 Ahmedabad</div>
+    <div class="citypill">🏰 Jaipur</div>
+    <div class="citypill">🌺 Kochi</div>
+    <div class="citypill">🎭 Kolkata</div>
+    <div class="citypill">🏔️ Chandigarh</div>
+    <div class="citypill">➕ Coming Soon</div>
+  </div>
+</section>
+
+<!-- PRICING PLANS -->
+<section>
+  <div class="sec-head">
+    <div class="section-label">Membership Plans</div>
+    <h2>Save More, Ride More</h2>
+    <p class="sub">One-time or recurring — pick a plan that matches your lifestyle and budget.</p>
+  </div>
+  <div class="plans">
+    <div class="plan">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price"><sup>₹</sup>0<sub>/month</sub></div>
+      <p class="plan-desc">Pay as you go. Perfect for first-timers.</p>
+      <ul class="plan-feats">
+        <li class="on">Access all vehicle categories</li>
+        <li class="on">Standard hourly pricing</li>
+        <li class="on">In-app GPS navigation</li>
+        <li>No ride discounts</li>
+        <li>No priority support</li>
+        <li>No free minutes</li>
+      </ul>
+      <button class="btn-ghost" style="width:100%;padding:11px" onclick="sendPrompt('Sign up for VoltRide Starter plan')">Get Started Free</button>
+    </div>
+    <div class="plan featured">
+      <div class="plan-tag">Most Popular</div>
+      <div class="plan-name">Volt Plus</div>
+      <div class="plan-price"><sup>₹</sup>399<sub>/month</sub></div>
+      <p class="plan-desc">For regular city commuters — best value.</p>
+      <ul class="plan-feats">
+        <li class="on">15% off all rides</li>
+        <li class="on">30 free minutes/day</li>
+        <li class="on">Priority booking</li>
+        <li class="on">Cancel anytime</li>
+        <li class="on">24/7 priority support</li>
+        <li>Luxury vehicles excluded</li>
+      </ul>
+      <button class="btn-primary" style="width:100%;padding:11px;font-size:14px;border-radius:9px" onclick="sendPrompt('Subscribe to VoltRide Volt Plus plan')">Subscribe Now</button>
+    </div>
+    <div class="plan">
+      <div class="plan-name">Volt Pro</div>
+      <div class="plan-price"><sup>₹</sup>999<sub>/month</sub></div>
+      <p class="plan-desc">For power users & business travelers.</p>
+      <ul class="plan-feats">
+        <li class="on">25% off all rides</li>
+        <li class="on">60 free minutes/day</li>
+        <li class="on">Luxury EV access</li>
+        <li class="on">GST invoice for business</li>
+        <li class="on">Dedicated account manager</li>
+        <li class="on">Multi-city access</li>
+      </ul>
+      <button class="btn-ghost" style="width:100%;padding:11px" onclick="sendPrompt('Subscribe to VoltRide Volt Pro plan')">Go Pro</button>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES / WHY US -->
+<section style="background:rgba(0,229,160,0.02);border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border)">
+  <div class="sec-head">
+    <div class="section-label">Why VoltRide</div>
+    <h2>Built Different</h2>
+    <p class="sub">Not just another rental. VoltRide is a complete EV mobility ecosystem.</p>
+  </div>
+  <div class="featgrid">
+    <div class="feat"><span class="fico">⚡</span><h4>Instant Charging Network</h4><p>2000+ fast-charging points at our VoltPoint hubs. Never worry about range anxiety again.</p></div>
+    <div class="feat"><span class="fico">📱</span><h4>Smart App Control</h4><p>Lock, unlock, track, extend — control your entire ride from our feature-packed app.</p></div>
+    <div class="feat"><span class="fico">🔒</span><h4>Insured Every Ride</h4><p>Comprehensive ride insurance included with every booking. Drive with full peace of mind.</p></div>
+    <div class="feat"><span class="fico">💸</span><h4>Transparent Pricing</h4><p>What you see is what you pay. Zero surge, zero hidden fees, zero surprises.</p></div>
+    <div class="feat"><span class="fico">🌱</span><h4>100% Carbon Neutral</h4><p>Every VoltRide trip offsets carbon. We plant a tree for every 100 rides completed.</p></div>
+    <div class="feat"><span class="fico">🛡️</span><h4>Verified Fleet</h4><p>All vehicles are sanitized, inspected daily, and certified roadworthy before each ride.</p></div>
+  </div>
+</section>
+
+<!-- SAFETY -->
+<section>
+  <div class="sec-head">
+    <div class="section-label">Safety First</div>
+    <h2>You're Always Safe with Us</h2>
+    <p class="sub">Industry-leading safety standards at every step of your journey.</p>
+  </div>
+  <div class="safegrid">
+    <div class="safecard"><span class="sico">📹</span><h4>Live GPS Tracking</h4><p>Real-time location shared with emergency contacts</p></div>
+    <div class="safecard"><span class="sico">🔑</span><h4>KYC Verified Riders</h4><p>Aadhaar & driving licence verification mandatory</p></div>
+    <div class="safecard"><span class="sico">🆘</span><h4>SOS Button</h4><p>One-tap emergency alert to nearest hub & police</p></div>
+    <div class="safecard"><span class="sico">🧰</span><h4>Roadside Assist</h4><p>24/7 breakdown assistance anywhere in the city</p></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="background:rgba(0,229,160,0.02);border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border)">
+  <div class="sec-head">
+    <div class="section-label">Testimonials</div>
+    <h2>Riders Love VoltRide</h2>
+    <p class="sub">Thousands of commuters and travellers trust us every single day.</p>
+  </div>
+  <div class="testgrid">
+    <div class="tcard"><div class="stars">★★★★★</div><q>Switched from Ola/Uber to VoltRide for my daily Bengaluru commute. Saves me ₹4000/month and I feel great about zero emissions!</q><div class="tauthor"><div class="tav">RK</div><div><div class="tname">Rahul Kumar</div><div class="tloc">Software Engineer, Bengaluru</div></div></div></div>
+    <div class="tcard"><div class="stars">★★★★★</div><q>The Tesla Model 3 booking for my client meeting was absolutely seamless. App unlocked in seconds. Premium experience at half the cab cost.</q><div class="tauthor"><div class="tav">PS</div><div><div class="tname">Priya Sharma</div><div class="tloc">Business Consultant, Mumbai</div></div></div></div>
+    <div class="tcard"><div class="stars">★★★★☆</div><q>As a startup founder, the corporate fleet plan has been a game-changer. Our team saves 30% on travel costs monthly.</q><div class="tauthor"><div class="tav">AJ</div><div><div class="tname">Arjun Joshi</div><div class="tloc">Founder, Pune</div></div></div></div>
+  </div>
+</section>
+
+<!-- APP CTA -->
+<section>
+  <div class="app-section">
+    <div class="app-text">
+      <div class="section-label">Download the App</div>
+      <h2>Ride Smarter,<br>Right from Your Phone</h2>
+      <p>Book, unlock, track, and pay — all in one beautiful app. Available for iOS and Android.</p>
+      <div class="app-btns">
+        <a class="appbtn" href="#"><span class="abico">🍎</span><div><div class="ablbl">Download on</div><div class="abname">App Store</div></div></a>
+        <a class="appbtn" href="#"><span class="abico">🤖</span><div><div class="ablbl">Get it on</div><div class="abname">Google Play</div></div></a>
+      </div>
+    </div>
+    <div class="app-mockup">
+      <div class="app-screen">
+        <div class="asi">⚡</div>
+        <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:#00e5a0;margin-top:6px">VoltRide</div>
+        <p style="margin-top:4px">Tap to unlock your EV</p>
+        <button class="app-minibtn">Unlock Now</button>
+        <div style="margin-top:16px;background:rgba(0,229,160,0.08);border-radius:10px;padding:10px">
+          <div style="font-size:10px;color:var(--muted)">Current Ride</div>
+          <div style="font-size:13px;font-weight:600;margin-top:2px">Tata Nexon EV</div>
+          <div style="font-size:10px;color:#00e5a0;margin-top:2px">🔋 84% · 46 min remaining</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">Volt<span>Ride</span></span>
+      <p>India's leading EV rental platform. Zero emissions, infinite possibilities. Charging a greener tomorrow, one ride at a time.</p>
+      <div class="social-links">
+        <a class="slink" href="#">𝕏</a>
+        <a class="slink" href="#">in</a>
+        <a class="slink" href="#">f</a>
+        <a class="slink" href="#">▶</a>
+      </div>
+    </div>
+    <div class="fcol">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Investors</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#">Hourly Rentals</a></li>
+        <li><a href="#">Daily Rentals</a></li>
+        <li><a href="#">Corporate Fleet</a></li>
+        <li><a href="#">Airport Transfers</a></li>
+        <li><a href="#">VoltPoint Hubs</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h5>Support</h5>
+      <ul>
+        <li><a href="#">Help Centre</a></li>
+        <li><a href="#">Safety</a></li>
+        <li><a href="#">Insurance</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 VoltRide Technologies Pvt. Ltd. · CIN: U74900KA2025PTC123456 · All rights reserved</p>
+    <p style="margin-top:6px">🌱 VoltRide is a carbon-neutral company. Every ride plants a tree.</p>
+  </div>
+</footer>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+  }));
+  const pills = document.querySelectorAll('.citypill');
+  pills.forEach(p => p.addEventListener('click', () => {
+    pills.forEach(x => x.classList.remove('active'));
+    p.classList.add('active');
+  }));
+</script>
